@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ViaDecide — Decision Engine</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="manifest" href="/pwa/manifest.json">
+</head>
+<body>
+
+<header>
+<h1>ViaDecide</h1>
+<p>India's Decision Infrastructure</p>
+</header>
+
+<section>
+<h2>Decision Tools</h2>
+<button onclick="openModal('/tools/alchemist/index.html','✨','Alchemist')">Open Alchemist</button>
+<button onclick="openModal('/tools/prompt-alchemy/index.html','⚗️','Prompt Alchemy')">Prompt Alchemy</button>
+</section>
+
+<section>
+<h2>Commerce</h2>
+<button onclick="openModal('/commerce/ondc/index.html','🛒','ONDC Live Feed')">Launch ONDC Demo</button>
+</section>
+
+<section>
+<h2>Simulations & Games</h2>
+<button onclick="openModal('/games/hexwars/index.html','⬡','HexWars')">Play HexWars</button>
+</section>
+
+<section>
+<h2>Blog</h2>
+<button onclick="openModal('/blog/index.html','✍️','ViaDecide Blog')">Open Blog</button>
+</section>
+
+<section id="founder">
+<h2>Founder</h2>
+<div class="card">
+<img src="/assets/dharam-daxini.jpg">
+<h3>Dharam Daxini</h3>
+<p>Founder — ViaDecide</p>
+</div>
+</section>
+
+<div id="modal">
+<div class="modal-content">
+<div class="modal-header">
+<span id="m-icon"></span>
+<h3 id="m-name"></h3>
+<button onclick="closeModal()">✕</button>
+</div>
+<div id="modal-body"></div>
+</div>
+</div>
+
+<script src="/modal.js"></script>
+<script src="/router.js"></script>
+
+<script>
+if('serviceWorker' in navigator){
+navigator.serviceWorker.register('/pwa/service-worker.js')
+}
+</script>
+
+</body>
+</html>
